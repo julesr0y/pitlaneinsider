@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="<%= __('lang.lang') %>" class="bg-b-<%= theme %>">
+    <head>
+        <%- include('../partials/head.ejs') %>
+        <%- include('../partials/header.ejs') %>
+        <link rel="stylesheet" href="/stylesheets/constructorscolors.css" />
+        <script src="/js/apexcharts.min.js"></script>
+    </head>
+
+    <body class="font-regular text-<%= theme %> bg-b-<%= theme %> flex flex-col min-h-screen">
+        <%# bar widths used by predictionFormat.barWidth: w-0 w-1/12 w-2/12 w-3/12 w-4/12 w-5/12 w-6/12 w-7/12 w-8/12 w-9/12 w-10/12 w-11/12 w-full %> <% const p = predictions; %> <% const isRaceOver = p.isSeasonOver || p.raceResult.length > 0; %>
+        <main class="bg-b-<%= theme %> grow">
+            <div class="px-4 md:pt-4 mb-8 flex flex-col gap-4">
+                <% if (p.isStale) { %>
+                <p class="text-center text-orange-400 text-sm mt-4 md:mt-0"><%= __('predictions.stale') %></p>
+                <% } %>
+
+                <!-- next grand prix -->
+                <div class="block md:grid grid-cols-2 gap-4 items-stretch">
+                    <section class="bg-s-<%= theme %> rounded-3xl p-6 mt-4 md:mt-0 relative overflow-hidden flex flex-col">
+                        <% if (p.grandPrix.circuitLayoutId) { %>
+                        <img src="/img/circuits/<%= p.grandPrix.circuitLayoutId %>.svg" class="absolute inset-0 m-auto h-3/4 opacity-10 pointer-events-none" alt="" />
+                        <% } %>
+                        <div class="z-10 flex flex-col gap-4">
+                            <div class="flex items-center gap-x-3">
+                                <% if (p.grandPrix.countryId) { %>
+                                <img src="/img/countryFlags/<%= p.grandPrix.countryId %>.svg" class="h-6 w-auto shadow-md rounded-sm" alt="" />
+                                <% } %>
+                                <h2 class="font-wide text-lg md:text-2xl m-0"><%= p.grandPrix.name %> <%= p.season %></h2>
+                            </div>
+                            <h1 class="font-wide text-3xl md:text-5xl m-0 leading-tight"><%= isRaceOver ? __('predictions.race_result') : p.isQualifyingDone ? __('predictions.win_question') : __('predictions.pole_question') %></h1>
+                            <p class="text-t-s-<%= theme %> m-0"><%= p.isSeasonOver ? __('predictions.season_over') : isRaceOver ? __('predictions.race_over') : p.isQualifyingDone ? __('predictions.after_qualifying') : p.hasPracticeData ? __('predictions.after_practice') : __('predictions.before_practice') %> <% if (p.isEarlySeason) { %> <%= __('predictions.early_season') %> <% } %></p>
+
+                            <% if (!p.isSeasonOver && p.sessions) { %>
+                            <div>
+                                <h3 class="font-bold text-base mb-2"><%= __('predictions.weekend') %></h3>
+                                <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
+                                    <% const names = { FP1: 'Practice 1', FP2: 'Practice 2', FP3: 'Practice 3', SQ: 'Sprint quali', S: 'Sprint', Q: 'Qualifying', R: 'Race' }; %> <% ['FP1', 'SQ', 'FP2', 'S', 'FP3', 'Q', 'R'].filter(k => p.sessions[k]).forEach(k => { %>
+                                    <% const w = p.weather && p.weather[k]; %>
+                                    <li class="bg-b-<%= theme %> rounded-2xl px-3 py-2" data-session-time="<%= p.sessions[k] %>">
+                                        <span class="block font-bold"><%= names[k] %></span>
+                                        <span class="block text-t-s-<%= theme %> js-local-time"><%= p.sessions[k].replace('T', ' ').replace('Z', ' UTC') %></span>
+                                        <% if (w) { %>
+                                        <span class="block text-xs <%= w.pluie >= p.rainDisplayThreshold ? 'text-sky-400' : 'text-t-s-' + theme %>"><%= w.temperature !== null ? Math.round(w.temperature) + '°C, ' : '' %><%= w.pluie >= p.rainDisplayThreshold ? Math.round(w.pluie * 100) + '% ' + __('predictions.rain_risk') : __('predictions.dry') %></span>
+                                        <% } %>
+                                    </li>
+                                    <% }) %>
+                                </ul>
+                                <p class="text-xs text-t-s-<%= theme %> mt-2 mb-0"><%= __('predictions.local_time') %><% if (p.isScheduleEstimated) { %> <%= __('predictions.estimated_schedule') %><% } %><% if (p.weather) { %> <%= __('predictions.rain_note') %><% } %></p>
+                            </div>
+                            <% } %>
+                        </div>
+                    </section>
+
+                    <!-- most likely grid -->
+                    <section class="bg-s-<%= theme %> rounded-3xl p-6 mt-4 md:mt-0">
+                        <% const slots = isRaceOver ? p.raceResult.map(d => ({ ...d, label: predictionFormat.ordinal(d.place), probability: null })) : p.isQualifyingDone ? [...p.winFavourites].sort((a, b) => (a.grille || 99) - (b.grille || 99)).slice(0, 6).map(d => ({ ...d, label: 'P' + d.grille })) : p.grid.map((d, i) => ({ ...d, label: 'P' + (i + 1) })); %>
+                        <h3 class="font-bold text-lg mb-4"><%= isRaceOver ? __('predictions.race_result') : p.isQualifyingDone ? __('predictions.actual_grid') : __('predictions.likely_grid') %></h3>
+                        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 list-none p-0 m-0">
+                            <% slots.forEach((d, i) => { %>
+                            <li class="<%= i % 2 === 1 ? 'sm:mt-8' : '' %>">
+                                <a href="<%= d.driverId ? '/driver/' + d.driverId : '#' %>" class="flex items-center gap-2 px-3 py-3 rounded-2xl bg-b-<%= theme %> border-t-4 <%= i === 0 ? 'border-yellow-400' : 'border-gray-500' %> hover:bg-gray-500/15 transition">
+                                    <span class="font-wide text-xs text-t-s-<%= theme %>"><%= d.label %></span>
+                                    <span class="flex flex-col min-w-0 grow">
+                                        <span class="font-bold text-base sm:text-lg leading-tight truncate"><%= d.lastName %></span>
+                                        <span class="flex items-center gap-1 text-xs text-t-s-<%= theme %> truncate"><span class="inline-block h-3 w-1 rounded-sm shrink-0 <%= d.constructorId ? 'bg-' + d.constructorId : 'bg-gray-500' %>"></span><%= d.equipe %></span>
+                                    </span>
+                                    <% if (d.probability !== null) { %>
+                                    <span class="font-wide text-base sm:text-lg"><%= predictionFormat.probability(d.probability) %></span>
+                                    <% } %>
+                                </a>
+                            </li>
+                            <% }) %>
+                        </ol>
+                        <p class="text-xs text-t-s-<%= theme %> mt-4 mb-0"><%= __('predictions.not_a_result') %></p>
+                    </section>
+                </div>
+
+                <!-- every driver -->
+                <% if (!isRaceOver && p.field.length) { %>
+                <section class="bg-s-<%= theme %> rounded-3xl p-4 md:p-6">
+                    <h3 class="font-bold text-lg mb-4"><%= __('predictions.all_drivers') %></h3>
+                    <% const maxPole = Math.max(...p.field.map(d => d.probability || 0)); const maxWin = Math.max(...p.field.map(d => d.winProbability || 0)); %>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-t-s-<%= theme %> border-b border-gray-600">
+                                    <th class="py-2 pr-2 font-bold">#</th>
+                                    <th class="py-2 pr-2 font-bold"><%= __('predictions.driver') %></th>
+                                    <th class="py-2 pr-2 font-bold w-1/3"><%= __('predictions.pole') %></th>
+                                    <th class="py-2 font-bold w-1/3"><%= __('predictions.win') %></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% p.field.forEach((d, i) => { %>
+                                <tr class="border-b border-gray-600/40">
+                                    <td class="py-2 pr-2 font-bold"><%= String(i + 1).padStart(2, '0') %></td>
+                                    <td class="py-2 pr-2">
+                                        <a href="<%= d.driverId ? '/driver/' + d.driverId : '#' %>" class="flex items-center gap-2 hover:underline">
+                                            <span class="inline-block h-5 w-1 rounded-sm <%= d.constructorId ? 'bg-' + d.constructorId : 'bg-gray-500' %>"></span>
+                                            <span class="font-bold"><%= d.lastName %></span>
+                                            <span class="text-t-s-<%= theme %> hidden sm:inline"><%= d.equipe %></span>
+                                        </a>
+                                    </td>
+                                    <td class="py-2 pr-2">
+                                        <span class="flex items-center gap-2">
+                                            <span class="h-2 grow rounded-full bg-gray-500/20 overflow-hidden"><span class="block h-2 rounded-full <%= d.constructorId ? 'bg-' + d.constructorId : 'bg-main-color' %> <%= predictionFormat.barWidth(d.probability, maxPole) %>"></span></span>
+                                            <span class="w-10 text-right font-bold"><%= predictionFormat.probability(d.probability) %></span>
+                                        </span>
+                                    </td>
+                                    <td class="py-2">
+                                        <span class="flex items-center gap-2">
+                                            <span class="h-2 grow rounded-full bg-gray-500/20 overflow-hidden"><span class="block h-2 rounded-full <%= d.constructorId ? 'bg-' + d.constructorId : 'bg-main-color' %> <%= predictionFormat.barWidth(d.winProbability, maxWin) %>"></span></span>
+                                            <span class="w-10 text-right font-bold"><%= predictionFormat.probability(d.winProbability) %></span>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <% } %>
+
+                <!-- model vs reality -->
+                <section id="history" class="bg-s-<%= theme %> rounded-3xl p-4 md:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                        <h3 class="font-bold text-lg m-0"><%= __('predictions.history_title') %></h3>
+                        <nav class="flex gap-2">
+                            <% p.historySeasons.forEach(year => { %>
+                            <a href="/predictions?season=<%= year %>#history" class="px-3 py-1 rounded-full text-sm font-bold <%= year === historySeason ? 'bg-main-color text-white' : 'bg-b-' + theme %>"><%= year %></a>
+                            <% }) %>
+                        </nav>
+                    </div>
+                    <p class="text-sm text-t-s-<%= theme %> m-0"><%= __('predictions.history_text') %></p>
+                    <p class="text-sm text-t-s-<%= theme %> mt-1"><%= __('predictions.history_choice') %></p>
+                    <div id="history-chart" class="mt-4"></div>
+                    <div class="overflow-x-auto mt-2">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-t-s-<%= theme %> border-b border-gray-600">
+                                    <th class="py-2 pr-2 font-bold">GP</th>
+                                    <th class="py-2 pr-2 font-bold"><%= __('predictions.pole_sitter') %></th>
+                                    <th class="py-2 pr-2 font-bold text-right"><%= __('predictions.model_gave_header') %></th>
+                                    <th class="py-2 pr-2 font-bold hidden sm:table-cell"><%= __('predictions.favourite') %></th>
+                                    <th class="py-2 font-bold hidden md:table-cell"><%= __('predictions.winner') %></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% [...p.history[historySeason]].reverse().forEach(gp => { %>
+                                <tr class="border-b border-gray-600/40">
+                                    <td class="py-2 pr-2">
+                                        <span class="flex items-center gap-2">
+                                            <% if (gp.countryId) { %><img src="/img/countryFlags/<%= gp.countryId %>.svg" class="h-4 w-auto rounded-xs" alt="" /><% } %>
+                                            <% if (gp.raceId) { %><a href="/retrogpdetails/<%= historySeason %>/<%= gp.raceId %>" class="hover:underline"><%= gp.name %></a><% } else { %><%= gp.name %><% } %>
+                                            <% if (gp.isWet) { %><span class="text-sky-400 text-xs" title="<%= __('predictions.wet_session') %>">wet</span><% } %>
+                                        </span>
+                                    </td>
+                                    <td class="py-2 pr-2 font-bold"><%= gp.poleSitter ? gp.poleSitter.lastName : '–' %></td>
+                                    <td class="py-2 pr-2 text-right font-bold"><%= predictionFormat.probability(gp.poleSitterProbability) %></td>
+                                    <td class="py-2 pr-2 hidden sm:table-cell"><%= gp.favourite ? gp.favourite.lastName : '–' %></td>
+                                    <td class="py-2 hidden md:table-cell"><%= gp.winner ? gp.winner.lastName : '–' %></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- track record -->
+                <section class="bg-s-<%= theme %> rounded-3xl p-4 md:p-6">
+                    <h3 class="font-bold text-lg mb-4"><%= __('predictions.track_record') %></h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-b-<%= theme %> rounded-2xl p-4">
+                            <p class="font-wide text-3xl m-0"><%= p.trackRecord.poleSitterInTopThree %>/<%= p.trackRecord.races %></p>
+                            <p class="text-sm text-t-s-<%= theme %> mt-2 mb-0"><%= __('predictions.top_three') %></p>
+                        </div>
+                        <div class="bg-b-<%= theme %> rounded-2xl p-4">
+                            <p class="font-wide text-3xl m-0"><%= p.trackRecord.favouriteTookPole %>/<%= p.trackRecord.races %></p>
+                            <p class="text-sm text-t-s-<%= theme %> mt-2 mb-0"><%= __('predictions.favourite_hits') %></p>
+                        </div>
+                        <div class="bg-b-<%= theme %> rounded-2xl p-4">
+                            <p class="font-wide text-xl m-0 <%= p.trackRecord.beatsRandom ? 'text-main-color' : 'text-orange-400' %>"><%= p.trackRecord.beatsRandom ? __('predictions.beats_random') : __('predictions.not_proven') %></p>
+                            <p class="text-sm text-t-s-<%= theme %> mt-2 mb-0"><%= p.trackRecord.beatsRandom ? __('predictions.beats_random_text') : __('predictions.not_proven_text') %></p>
+                        </div>
+                        <div class="bg-b-<%= theme %> rounded-2xl p-4">
+                            <% const raceGain = p.trackRecord.raceGain; %>
+                            <p class="font-wide text-xl m-0"><%= __('predictions.race_model') %></p>
+                            <p class="text-sm text-t-s-<%= theme %> mt-2 mb-0"><%= raceGain && raceGain.ic95_bas > 0 ? __('predictions.race_model_proven') : raceGain && raceGain.gain_vs_grille <= 0 ? __('predictions.race_model_none') : __('predictions.race_model_text') %></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- forecast log -->
+                <section class="bg-s-<%= theme %> rounded-3xl p-4 md:p-6">
+                    <h3 class="font-bold text-lg mb-1"><%= __('predictions.journal') %></h3>
+                    <p class="text-sm text-t-s-<%= theme %> mt-0 mb-4"><%= __('predictions.journal_text') %></p>
+                    <% if (!p.journal.length) { %>
+                    <p class="text-sm bg-b-<%= theme %> rounded-2xl p-4 m-0"><%= __('predictions.journal_empty') %></p>
+                    <% } else { %>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-t-s-<%= theme %> border-b border-gray-600">
+                                    <th class="py-2 pr-2 font-bold">GP</th>
+                                    <th class="py-2 pr-2 font-bold"><%= __('predictions.published') %></th>
+                                    <th class="py-2 pr-2 font-bold"><%= __('predictions.actual') %></th>
+                                    <th class="py-2 pr-2 font-bold text-right"><%= __('predictions.given') %></th>
+                                    <th class="py-2 font-bold text-right"><%= __('predictions.rank') %></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% p.journal.forEach(e => { %>
+                                <tr class="border-b border-gray-600/40">
+                                    <td class="py-2 pr-2"><%= e.grandPrix.name %> <%= e.season %>, <%= e.type === 'pole' ? __('predictions.pole') : __('predictions.win') %></td>
+                                    <td class="py-2 pr-2 js-local-time" data-session-time="<%= e.publie_utc %>"><%= e.publie_utc %></td>
+                                    <td class="py-2 pr-2 font-bold"><%= e.reel %></td>
+                                    <td class="py-2 pr-2 text-right"><%= predictionFormat.probability(e.proba_du_vainqueur) %></td>
+                                    <td class="py-2 text-right"><%= e.rang_du_vainqueur || '–' %></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <% } %>
+                </section>
+
+                <!-- method -->
+                <section class="bg-s-<%= theme %> rounded-3xl p-4 md:p-6 text-sm">
+                    <h3 class="font-bold text-lg mb-2"><%= __('predictions.method') %></h3>
+                    <p class="text-t-s-<%= theme %> m-0"><%= __('predictions.method_text') %></p>
+                    <p class="text-t-s-<%= theme %> mt-2 mb-0">
+                        <a href="<%= p.engineRepositoryUrl %>" target="_blank" rel="noopener" class="text-main-color hover:underline"><%= __('predictions.source') %></a>.
+                        <%= __('predictions.updated') %>
+                        <span class="js-local-time" data-session-time="<%= p.updatedAt %>"><%= p.updatedAt %></span>. Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="hover:underline">Open-Meteo</a> (CC BY 4.0).
+                        <%= __('predictions.not_affiliated') %>
+                    </p>
+                </section>
+            </div>
+        </main>
+        <%- include('../partials/footer.ejs') %>
+
+        <script>
+            // session times are published in UTC: show them in the visitor's time zone.
+            document.querySelectorAll('[data-session-time]').forEach((el) => {
+                const target = el.classList.contains('js-local-time') ? el : el.querySelector('.js-local-time');
+                const date = new Date(el.dataset.sessionTime);
+                if (!target || isNaN(date.getTime())) return;
+                target.textContent = date.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            });
+
+            const historyData = <%- JSON.stringify(p.history[historySeason].map(gp => ({ name: gp.name, value: gp.poleSitterProbability === null ? 0 : Math.round(gp.poleSitterProbability * 1000) / 10, color: gp.poleSitterColor || '#058785', pole: gp.poleSitter ? gp.poleSitter.lastName : '' }))) %>;
+            const randomLevel = <%= p.field.length ? Math.round(1000 / p.field.length) / 10 : 4.5 %>;
+            if (document.getElementById('history-chart') && typeof ApexCharts !== 'undefined') {
+                const isDark = '<%= theme %>' === 'dark';
+                const chart = new ApexCharts(document.getElementById('history-chart'), {
+                    chart: { type: 'bar', height: 260, toolbar: { show: false }, animations: { enabled: false }, background: 'transparent', fontFamily: 'F1Regular, sans-serif' },
+                    theme: { mode: isDark ? 'dark' : 'light' },
+                    series: [{ name: '<%= __('predictions.model_gave') %>', data: historyData.map((d) => d.value) }],
+                    colors: historyData.map((d) => d.color),
+                    plotOptions: { bar: { distributed: true, borderRadius: 4, columnWidth: '70%' } },
+                    legend: { show: false },
+                    dataLabels: { enabled: false },
+                    xaxis: { categories: historyData.map((d) => d.name.replace(' GP', '')), labels: { rotate: -60, style: { fontSize: '10px' } } },
+                    yaxis: { max: 100, labels: { formatter: (v) => `${Math.round(v)}%` } },
+                    grid: { borderColor: isDark ? '#444' : '#ddd' },
+                    tooltip: { y: { formatter: (v, o) => `${historyData[o.dataPointIndex].pole}: ${v}%` } },
+                    annotations: { yaxis: [{ y: randomLevel, borderColor: '#999', strokeDashArray: 4, label: { text: 'random', style: { background: 'transparent', color: '#999' } } }] },
+                });
+                chart.render();
+            }
+        </script>
+    </body>
+</html>

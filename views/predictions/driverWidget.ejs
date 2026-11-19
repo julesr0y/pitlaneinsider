@@ -1,0 +1,16 @@
+<% if (typeof driverPrediction !== 'undefined' && driverPrediction.isAvailable) { %>
+<% const dp = driverPrediction; %>
+<a href="/predictions" class="block mt-4 bg-b-<%= theme %> rounded-2xl p-4 hover:bg-gray-500/15 transition">
+    <p class="text-center font-bold text-base m-0"><%= __('predictions.driver_title') %> - <%= dp.grandPrix.name %></p>
+    <div class="grid grid-cols-2 gap-4 mt-3 text-center">
+        <div>
+            <p class="font-wide text-2xl m-0"><%= predictionFormat.probability(dp.poleProbability) %></p>
+            <p class="text-xs text-t-s-<%= theme %> m-0"><%= __('predictions.pole') %>, <%= predictionFormat.ordinal(dp.poleRank) %> <%= __('predictions.rank_of') %> <%= dp.fieldSize %></p>
+        </div>
+        <div>
+            <p class="font-wide text-2xl m-0"><%= predictionFormat.probability(dp.winProbability) %></p>
+            <p class="text-xs text-t-s-<%= theme %> m-0"><%= __('predictions.win') %>, <%= predictionFormat.ordinal(dp.winRank) %> <%= __('predictions.rank_of') %> <%= dp.fieldSize %></p>
+        </div>
+    </div>
+</a>
+<% } %>

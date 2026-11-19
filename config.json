@@ -26,5 +26,39 @@
       "url": "https://www.racefans.net/wp-json/wp/v2/posts?_embed&per_page=20",
       "type": "wp-json"
     }
-  ]
+  ],
+  "predictions": {
+    "baseUrl": "https://maximebasset1.github.io/extinction-des-feux/data",
+    "files": [
+      "next",
+      "history",
+      "performance",
+      "journal"
+    ],
+    "cacheDurationMs": 600000,
+    "requestTimeoutMs": 8000,
+    "gridSize": 6,
+    "homeWidgetSize": 3,
+    "minDisplayedProbability": 0.01,
+    "historySeasons": [
+      2026,
+      2025,
+      2024
+    ],
+    "trackRecordSeasons": [
+      2024,
+      2025
+    ],
+    "topRankCount": 3,
+    "rainDisplayThreshold": 0.05,
+    "grandPrixAliases": {
+      "Barcelona": "barcelona-catalunya",
+      "Spanish": "spain",
+      "Mexico City": "mexico",
+      "United States": "united-states",
+      "São Paulo": "sao-paulo",
+      "Abu Dhabi": "abu-dhabi"
+    },
+    "engineRepositoryUrl": "https://github.com/maximebasset1/extinction-des-feux"
+  }
 }
