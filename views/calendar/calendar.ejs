@@ -32,7 +32,7 @@
 
     <body class="font-regular text-<%= theme %> bg-b-<%= theme %>">
         <main>
-            <div class="text-3xl font-bold text-center my-8 mb-4 w-full pt-4 lg:pt-8 lg:text-3xl lg:font-bold lg:my-8"><%= __('global.current_year') %> <%= __('calendar.season') %></div>
+            <div class="text-3xl font-bold text-center my-8 mb-4 w-full pt-4 lg:pt-8 lg:text-3xl lg:font-bold lg:my-8"><%= currentYear %> <%= __('calendar.season') %></div>
 
             <div class="text-center mt-8">
                 <button id="nextRaceButton" class="text-white py-2 px-4 rounded-sm color"><%= __('calendar.next_race') %></button>
@@ -102,25 +102,31 @@
                     <% }); %>
                 </div>
                 <% } else { %>
-                <div class="text-center text-red-500">Aucun circuit à afficher</div>
+                <div class="text-center text-t-s-<%= theme %> py-8"><%= __('calendar.no_races') %></div>
                 <% } %>
             </div>
 
             <script>
                 document.addEventListener('DOMContentLoaded', () => {
                     const eventTimes = document.querySelectorAll('.event-time');
+                    const seasonYear = Number('<%= currentYear %>');
+                    const tbcLabel = '<%= __("calendar.time_tbc") %>';
 
                     eventTimes.forEach((eventTime) => {
                         const date = eventTime.getAttribute('data-date');
                         const time = eventTime.getAttribute('data-time');
 
+                        if (!time) {
+                            eventTime.textContent = `${date}, ${tbcLabel}`;
+                            return;
+                        }
+
                         // time is in the format HH:mm
                         const [month, day] = date.split('-');
                         const [hour, minute] = time.includes(':') ? time.split(':') : [time, '00'];
-                        const year = new Date().getFullYear();
 
                         // build a UTC date string
-                        const utcDateString = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T${hour.padStart(2, '0')}:${minute.padStart(2, '0')}:00Z`;
+                        const utcDateString = `${seasonYear}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T${hour.padStart(2, '0')}:${minute.padStart(2, '0')}:00Z`;
 
                         // use Luxon to convert the UTC date string to the local timezone
                         const utcDateTime = luxon.DateTime.fromISO(utcDateString, { zone: 'utc' });

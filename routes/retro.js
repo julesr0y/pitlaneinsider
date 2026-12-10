@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const cors = require("cors");
+const config = require('../config.json');
 
 // functions
 const getDriverWinners = require('../utils/retro/getDriverWinners');
@@ -50,7 +51,7 @@ router.get("/retroconstructorwinners", cors(), async (req, res) => {
 
 router.get("/retrostandings", cors(), (req, res) => {
     try {
-        res.redirect("retrostandings/2025");
+        res.redirect(`/retrostandings/${config.currentYear - 1}`);
     } catch (error) {
         res.render('security/error', { textError: '/retrostandings route, error during execution', error: error });
     }
@@ -68,7 +69,7 @@ router.get("/retrostandings/:season_id", cors(), async (req, res) => {
 
 router.get("/retrocalendar", cors(), (req, res) => {
     try {
-        res.redirect("/retroCalendar/2025");
+        res.redirect(`/retrocalendar/${config.currentYear - 1}`);
     } catch (error) {
         res.render('security/error', { textError: '/retrocalendar route, error during execution', error: error });
     }

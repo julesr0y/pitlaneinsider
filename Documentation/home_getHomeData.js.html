@@ -39,15 +39,22 @@ async function getHomeData() {
         const { currentYear } = require('../../config.json');
 
         // F1DB Files
-        const races = require('../../data/f1db/f1db-races.json').filter(r => r.year === currentYear);
+        const allRaces = require('../../data/f1db/f1db-races.json');
+        const races = allRaces.filter(r => r.year === currentYear);
         const results = require('../../data/f1db/f1db-races-race-results.json');
-        const driverStandings = require('../../data/f1db/f1db-seasons-driver-standings.json').filter(s => s.year === currentYear);
-        const constructorStandings = require('../../data/f1db/f1db-seasons-constructor-standings.json').filter(s => s.year === currentYear);
+        const allDriverStandings = require('../../data/f1db/f1db-seasons-driver-standings.json');
+        const allConstructorStandings = require('../../data/f1db/f1db-seasons-constructor-standings.json');
+        const driverStandings = allDriverStandings.filter(s => s.year === currentYear);
+        const constructorStandings = allConstructorStandings.filter(s => s.year === currentYear);
+        const entrantsDrivers = require('../../data/f1db/f1db-seasons-entrants-drivers.json');
+        const seasonsConstructors = require('../../data/f1db/f1db-seasons-constructors.json');
 
         const drivers = require('../../data/f1db/f1db-drivers.json');
         const constructors = require('../../data/f1db/f1db-constructors.json');
         const grandPrix = require('../../data/f1db/f1db-grands-prix.json');
         const countries = require('../../data/f1db/f1db-countries.json');
+
+        const previousYear = currentYear - 1;
 
         // Helpers to get entities
         const getDriver = (id) => drivers.find(d => d.id === id) || {};
@@ -68,6 +75,11 @@ async function getHomeData() {
                     if (now &lt;= raceEndTime) {
                         nextRaceInfo = races[i];
                     }
+                } else if (races[i].date) {
+                    const raceDayEnd = new Date(`${races[i].date}T23:59:59Z`).getTime();
+                    if (now &lt;= raceDayEnd) {
+                        nextRaceInfo = races[i];
+                    }
                 } else {
                     nextRaceInfo = races[i];
                 }
@@ -76,6 +88,17 @@ async function getHomeData() {
             // Find lastRace based on actual results existing in DB
             if (results.some(r => r.raceId === races[i].id)) {
                 lastRace = races[i];
+            }
+        }
+
+        // fall back to the last completed race of the previous season before round 1.
+        if (!lastRace) {
+            const previousSeasonRaces = allRaces.filter(r => r.year === previousYear);
+            for (let i = previousSeasonRaces.length - 1; i >= 0; i--) {
+                if (results.some(r => r.raceId === previousSeasonRaces[i].id)) {
+                    lastRace = previousSeasonRaces[i];
+                    break;
+                }
             }
         }
 
@@ -119,7 +142,8 @@ async function getHomeData() {
                 circuitLayoutId: nextRaceInfo.circuitLayoutId,
                 nextSessionName: nextSessionName,
                 nextSessionDate: nextSessionDate,
-                nextSessionTime: nextSessionTime
+                nextSessionTime: nextSessionTime,
+                hasSessionTime: Boolean(nextSessionTime)
             };
         }
 
@@ -131,6 +155,7 @@ async function getHomeData() {
             const country = getCountry(gp.countryId);
             lastPodiumLocalisation = {
                 id: lastRace.id,
+                year: lastRace.year,
                 name: gp.shortName || gp.fullName,
                 country: country.id
             };
@@ -150,49 +175,132 @@ async function getHomeData() {
         }
 
         // Standings
-        let formattedDriverStandings = driverStandings.sort((a, b) => a.positionNumber - b.positionNumber).map(s => {
-            const d = getDriver(s.driverId);
-            return {
-                ...s,
-                driver: d,
-                position: s.positionNumber,
-                lastName: d.lastName,
-                constructorId: results.find(r => r.driverId === s.driverId &amp;&amp; r.raceId >= races[0]?.id)?.constructorId || 'default',
-            };
-        });
+        const hasCurrentDriverStandings = driverStandings.length > 0;
+        let formattedDriverStandings = [];
+        if (hasCurrentDriverStandings) {
+            formattedDriverStandings = driverStandings.sort((a, b) => a.positionNumber - b.positionNumber).map(s => {
+                const d = getDriver(s.driverId);
+                return {
+                    ...s,
+                    driver: d,
+                    position: s.positionNumber,
+                    lastName: d.lastName,
+                    constructorId: results.find(r => r.driverId === s.driverId &amp;&amp; r.raceId >= races[0]?.id)?.constructorId || 'default',
+                };
+            });
+        } else {
+            // pre-fill standings at zero points from current-season entrants before round 1.
+            const seenDriverIds = new Set();
+            formattedDriverStandings = entrantsDrivers
+                .filter(e => e.year === currentYear &amp;&amp; e.testDriver === false)
+                .filter(e => {
+                    if (seenDriverIds.has(e.driverId)) return false;
+                    seenDriverIds.add(e.driverId);
+                    return true;
+                })
+                .map(e => {
+                    const d = getDriver(e.driverId);
+                    return {
+                        year: currentYear,
+                        driverId: e.driverId,
+                        driver: d,
+                        position: null,
+                        lastName: d.lastName || e.driverId,
+                        points: 0,
+                        constructorId: e.constructorId || 'default',
+                    };
+                })
+                .sort((a, b) => a.lastName.localeCompare(b.lastName));
+        }
 
-        let formattedConstructorStandings = constructorStandings.sort((a, b) => a.positionNumber - b.positionNumber).map(s => {
-            const c = getConstructor(s.constructorId);
-            return {
-                ...s,
-                constructor: c,
-                position: s.positionNumber,
-                name: c.name
-            };
-        });
+        const hasCurrentConstructorStandings = constructorStandings.length > 0;
+        let formattedConstructorStandings = [];
+        if (hasCurrentConstructorStandings) {
+            formattedConstructorStandings = constructorStandings.sort((a, b) => a.positionNumber - b.positionNumber).map(s => {
+                const c = getConstructor(s.constructorId);
+                return {
+                    ...s,
+                    constructor: c,
+                    position: s.positionNumber,
+                    name: c.name
+                };
+            });
+        } else {
+            formattedConstructorStandings = seasonsConstructors
+                .filter(s => s.year === currentYear)
+                .map(s => {
+                    const c = getConstructor(s.constructorId);
+                    return {
+                        year: currentYear,
+                        constructorId: s.constructorId,
+                        constructor: c,
+                        position: null,
+                        name: c.name || s.constructorId,
+                        points: 0
+                    };
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
+        }
 
         // Leaders
-        const driverLeader = formattedDriverStandings[0] ? {
-            year: currentYear,
-            driverId: formattedDriverStandings[0].driverId,
-            firstName: formattedDriverStandings[0].driver.firstName,
-            lastName: formattedDriverStandings[0].driver.lastName,
-            abbreviation: formattedDriverStandings[0].driver.threeLetterCode || formattedDriverStandings[0].driver.lastName.substring(0, 3).toUpperCase(),
-            position: 1,
-            points: formattedDriverStandings[0].points,
-            permanentNumber: formattedDriverStandings[0].driver.permanentNumber,
-            // Fallback for constructorId: normally in entrants, but for now we might need to find it from race results if not in standings
-            // Let's grab it from the first race result of that driver
-            constructorId: results.find(r => r.driverId === formattedDriverStandings[0].driverId &amp;&amp; r.raceId >= races[0].id)?.constructorId || 'default'
-        } : null;
+        let driverLeader = null;
+        if (hasCurrentDriverStandings &amp;&amp; formattedDriverStandings[0]) {
+            driverLeader = {
+                year: currentYear,
+                driverId: formattedDriverStandings[0].driverId,
+                firstName: formattedDriverStandings[0].driver.firstName,
+                lastName: formattedDriverStandings[0].driver.lastName,
+                abbreviation: formattedDriverStandings[0].driver.threeLetterCode || formattedDriverStandings[0].driver.lastName.substring(0, 3).toUpperCase(),
+                position: 1,
+                points: formattedDriverStandings[0].points,
+                permanentNumber: formattedDriverStandings[0].driver.permanentNumber,
+                constructorId: results.find(r => r.driverId === formattedDriverStandings[0].driverId &amp;&amp; r.raceId >= races[0]?.id)?.constructorId || 'default',
+                isDefendingChampion: false
+            };
+        } else {
+            const defendingDriverStanding = allDriverStandings.find(s => s.year === previousYear &amp;&amp; s.positionNumber === 1);
+            if (defendingDriverStanding) {
+                const d = getDriver(defendingDriverStanding.driverId);
+                const defendingEntrant = entrantsDrivers.find(e => e.year === previousYear &amp;&amp; e.driverId === defendingDriverStanding.driverId &amp;&amp; e.testDriver === false);
+                driverLeader = {
+                    year: previousYear,
+                    driverId: defendingDriverStanding.driverId,
+                    firstName: d.firstName,
+                    lastName: d.lastName,
+                    abbreviation: d.threeLetterCode || (d.lastName ? d.lastName.substring(0, 3).toUpperCase() : ''),
+                    position: 1,
+                    points: defendingDriverStanding.points,
+                    permanentNumber: d.permanentNumber,
+                    constructorId: defendingEntrant?.constructorId || 'default',
+                    isDefendingChampion: true
+                };
+            }
+        }
 
-        const constructorLeader = formattedConstructorStandings[0] ? {
-            year: currentYear,
-            constructorId: formattedConstructorStandings[0].constructorId,
-            name: formattedConstructorStandings[0].constructor.name,
-            position: 1,
-            points: formattedConstructorStandings[0].points
-        } : null;
+        let constructorLeader = null;
+        if (hasCurrentConstructorStandings &amp;&amp; formattedConstructorStandings[0]) {
+            constructorLeader = {
+                year: currentYear,
+                constructorId: formattedConstructorStandings[0].constructorId,
+                name: formattedConstructorStandings[0].constructor.name,
+                position: 1,
+                points: formattedConstructorStandings[0].points,
+                isDefendingChampion: false
+            };
+        } else {
+            const defendingConstructorStanding = allConstructorStandings.find(s => s.year === previousYear &amp;&amp; s.positionNumber === 1);
+            if (defendingConstructorStanding) {
+                const c = getConstructor(defendingConstructorStanding.constructorId);
+                constructorLeader = {
+                    year: previousYear,
+                    constructorId: defendingConstructorStanding.constructorId,
+                    name: c.name,
+                    position: 1,
+                    points: defendingConstructorStanding.points,
+                    isDefendingChampion: true
+                };
+            }
+        }
 
         const homeData = {
             nextRaceInfo: nextRaceData,
@@ -230,7 +338,7 @@ module.exports = getHomeData;
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Thu Aug 27 2026 11:41:09 GMT+0200 (heure d’été d’Europe centrale)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Thu Dec 10 2026 10:29:53 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

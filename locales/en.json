@@ -31,11 +31,17 @@
 		"constructors_standings": "Constructors standings",
 		"constructor_otd": "Constructor of the day",
 		"driver_otd": "Driver of the day",
-		"chassis_otd": "Car of the day"
+		"chassis_otd": "Car of the day",
+		"season_finished": "Season finished",
+		"defending_drivers_champion": "Defending drivers champion",
+		"defending_constructors_champion": "Defending constructors champion",
+		"no_leader_yet": "Season not started",
+		"schedule_tbc": "Schedule TBC"
 	},
 	"constructors": {
 		"tab_title": "Constructors",
-		"season": "Season - Constructors"
+		"season": "Season - Constructors",
+		"no_constructors": "No constructors announced yet for this season."
 	},
 	"constructor": {
 		"constructor_start": "F1 arrival",
@@ -55,7 +61,8 @@
 	},
 	"drivers": {
 		"tab_title": "Drivers",
-		"season": "Season - Drivers"
+		"season": "Season - Drivers",
+		"no_drivers": "No drivers announced yet for this season."
 	},
 	"driver": {
 		"actual_season": "Season",
@@ -90,7 +97,9 @@
 	"calendar": {
 		"tab_title": "Calendar",
 		"season": "Season - Calendar",
-		"next_race": "Next race"
+		"next_race": "Next race",
+		"no_races": "No races scheduled yet for this season.",
+		"time_tbc": "TBC"
 	},
 	"calendar_element": {
 		"creation_year": "Creation",
@@ -106,7 +115,8 @@
 		"constructors": "Constructors",
 		"position": "P",
 		"points": "Points",
-		"chassis": "Chassis"
+		"chassis": "Chassis",
+		"no_standings_yet": "Standings will appear after the first race of the season."
 	},
 	"reglementation": {
 		"tab_title": "Regulations",

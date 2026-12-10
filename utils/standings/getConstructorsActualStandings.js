@@ -12,6 +12,7 @@ async function getTeamsActualStandings() {
         
         // F1DB Files
         const constructorStandings = require('../../data/f1db/f1db-seasons-constructor-standings.json').filter(s => s.year === currentYear);
+        const seasonsConstructors = require('../../data/f1db/f1db-seasons-constructors.json').filter(s => s.year === currentYear);
         const constructors = require('../../data/f1db/f1db-constructors.json');
         
         // Entrants chassis to find which chassis the constructor is using this year
@@ -19,24 +20,40 @@ async function getTeamsActualStandings() {
         const chassisList = require('../../data/f1db/f1db-chassis.json');
 
         const getConstructor = (id) => constructors.find(c => c.id === id) || {};
+        const getChassisName = (constructorId) => {
+            const entrant = entrantsChassis.find(e => e.constructorId === constructorId);
+            if (!entrant) return 'TBC';
+            const ch = chassisList.find(x => x.id === entrant.chassisId);
+            return ch ? (ch.fullName || ch.name) : 'TBC';
+        };
+
+        if (constructorStandings.length === 0) {
+            // pre-fill standings at zero points from current-season constructors before round 1.
+            return seasonsConstructors
+                .map(s => {
+                    const c = getConstructor(s.constructorId);
+                    return {
+                        year: currentYear,
+                        constructorId: s.constructorId,
+                        constructor: c,
+                        position: null,
+                        name: c.name || s.constructorId,
+                        points: 0,
+                        chassisName: getChassisName(s.constructorId)
+                    };
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
+        }
         
         let formattedConstructorStandings = constructorStandings.sort((a, b) => a.positionNumber - b.positionNumber).map(s => {
             const c = getConstructor(s.constructorId);
-            
-            // Find chassis for this constructor
-            const entrant = entrantsChassis.find(e => e.constructorId === s.constructorId);
-            let chassisName = 'TBC';
-            if (entrant) {
-                const ch = chassisList.find(x => x.id === entrant.chassisId);
-                if (ch) chassisName = ch.fullName || ch.name;
-            }
 
             return {
                 ...s,
                 constructor: c,
                 position: s.positionNumber,
                 name: c.name,
-                chassisName: chassisName
+                chassisName: getChassisName(s.constructorId)
             };
         });
 

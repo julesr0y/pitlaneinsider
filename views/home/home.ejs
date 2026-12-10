@@ -50,23 +50,30 @@
                             </div>
                             <div class="text-orange-400 font-bold tracking-widest uppercase text-sm mb-6"><%= homeData.nextRaceInfo.nextSessionName %></div>
 
+                            <% if (homeData.nextRaceInfo.hasSessionTime) { %>
                             <div id="countdown" class="grid grid-cols-4 gap-4 font-wide text-3xl m-0 bg-b-<%= theme %> px-6 py-4 rounded-2xl shadow-inner w-full max-w-sm md:max-w-lg border border-gray-700">
                                 <div class="flex flex-col items-center"><span id="days" class="text-xl md:text-2xl font-bold">00</span><span class="text-xs text-t-s-<%= theme %> tracking-wider"> <%= __('home.days') %> </span></div>
                                 <div class="flex flex-col items-center"><span id="hours" class="text-xl md:text-2xl font-bold">00</span><span class="text-xs text-t-s-<%= theme %> tracking-wider"> <%= __('home.hours') %> </span></div>
                                 <div class="flex flex-col items-center"><span id="minutes" class="text-xl md:text-2xl font-bold">00</span><span class="text-xs text-t-s-<%= theme %> tracking-wider"> <%= __('home.minutes') %> </span></div>
                                 <div class="flex flex-col items-center"><span id="seconds" class="text-xl md:text-2xl font-bold">00</span><span class="text-xs text-t-s-<%= theme %> tracking-wider"> <%= __('home.seconds') %> </span></div>
                             </div>
+                            <% } else { %>
+                            <div class="flex flex-col items-center justify-center gap-1 bg-b-<%= theme %> px-6 py-4 rounded-2xl shadow-inner w-full max-w-sm md:max-w-lg border border-gray-700">
+                                <span class="font-wide text-xl md:text-2xl font-bold"><%= homeData.nextRaceInfo.nextSessionDate || '' %></span>
+                                <span class="text-xs text-t-s-<%= theme %> tracking-wider uppercase"><%= __('home.schedule_tbc') %></span>
+                            </div>
+                            <% } %>
                         </div>
                         <% } else { %>
                         <div class="flex flex-col justify-center items-center h-full z-10">
-                            <h2 class="text-center text-orange-400 font-wide text-2xl m-0"><%= __('home.season_finished') || 'Saison terminée' %></h2>
+                            <h2 class="text-center text-orange-400 font-wide text-2xl m-0"><%= __('home.season_finished') %></h2>
                         </div>
                         <% } %>
                     </div>
 
                     <div class="w-full h-full md:mt-0 mt-4">
                         <% if (homeData.lastPodiumLocalisation) { %>
-                        <a href="/retrogpdetails/<%= currentYear %>/<%= homeData.lastPodiumLocalisation.id %>" class="block w-full bg-s-<%= theme %> rounded-3xl p-6 group transition duration-300 hover:shadow-xl">
+                        <a href="/retrogpdetails/<%= homeData.lastPodiumLocalisation.year || currentYear %>/<%= homeData.lastPodiumLocalisation.id %>" class="block w-full bg-s-<%= theme %> rounded-3xl p-6 group transition duration-300 hover:shadow-xl">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="flex items-center gap-x-2 font-bold text-base md:text-lg">
@@ -102,9 +109,10 @@
                         <% } %>
 
                         <div id="championnats" class="flex gap-4 w-full mt-4">
+                            <% if (homeData.driverLeader) { %>
                             <a href="/driver/<%= homeData.driverLeader.driverId %>" class="w-full">
                                 <div id="chPilotes" class="h-40 md:h-36 bg-s-<%= theme %> flex flex-col justify-center items-center font-bold rounded-3xl overflow-hidden">
-                                    <span class="text-center pt-2"> <%= __('home.drivers_championship') %> </span>
+                                    <span class="text-center pt-2 px-2"> <%= homeData.driverLeader.isDefendingChampion ? __('home.defending_drivers_champion') : __('home.drivers_championship') %> </span>
                                     <span class="flex justify-evenly items-center mt-auto gap-2">
                                         <span class="flex flex-col items-center text-xl">
                                             <span>
@@ -116,15 +124,28 @@
                                     </span>
                                 </div>
                             </a>
+                            <% } else { %>
+                            <div id="chPilotes" class="w-full h-40 md:h-36 bg-s-<%= theme %> flex flex-col justify-center items-center font-bold rounded-3xl px-4 text-center">
+                                <span> <%= __('home.drivers_championship') %> </span>
+                                <span class="text-sm text-t-s-<%= theme %> mt-2"> <%= __('home.no_leader_yet') %> </span>
+                            </div>
+                            <% } %>
 
+                            <% if (homeData.constructorLeader) { %>
                             <a href="/constructor/<%= homeData.constructorLeader.constructorId %>" class="w-full">
                                 <div id="chContructeurs" class="h-40 md:h-36 bg-s-<%= theme %> flex flex-col items-center rounded-3xl">
-                                    <span class="text-center font-bold pt-2"> <%= __('home.constructors_championship') %> </span>
+                                    <span class="text-center font-bold pt-2 px-2"> <%= homeData.constructorLeader.isDefendingChampion ? __('home.defending_constructors_champion') : __('home.constructors_championship') %> </span>
                                     <span>
                                         <img alt="F1 Image" src="/img/constructors/<%= homeData.constructorLeader.constructorId %>.webp" class="h-12 md:h-16 w-auto mt-5" />
                                     </span>
                                 </div>
                             </a>
+                            <% } else { %>
+                            <div id="chContructeurs" class="w-full h-40 md:h-36 bg-s-<%= theme %> flex flex-col justify-center items-center font-bold rounded-3xl px-4 text-center">
+                                <span> <%= __('home.constructors_championship') %> </span>
+                                <span class="text-sm text-t-s-<%= theme %> mt-2"> <%= __('home.no_leader_yet') %> </span>
+                            </div>
+                            <% } %>
                         </div>
                     </div>
                 </div>
@@ -138,6 +159,7 @@
                             <a href="/driverstandings" class="text-center font-bold text-lg hover:underline"> <%= __('home.drivers_standings') %> </a>
                             <a href="/constructorstandings" class="text-center font-bold text-lg hover:underline"> <%= __('home.constructors_standings') %> </a>
                         </div>
+                        <% if (homeData.driverStandings.length > 0 || homeData.constructorStandings.length > 0) { %>
                         <div class="flex justify-evenly gap-x-2">
                             <!-- Drivers -->
                             <div class="w-1/2">
@@ -147,8 +169,8 @@
                                         <td class="pr-1 py-1">
                                             <span class="border-2 border-<%= pilote.constructorId %> h-auto w-1 box-border bg-<%= pilote.constructorId %> rounded-3xl"> </span>
                                         </td>
-                                        <td class="font-bold"><%= String(pilote.position).padStart(2, '0' ) %></td>
-                                        <td class="truncate max-w-[60px]">
+                                        <td class="font-bold"><%= pilote.position ? String(pilote.position).padStart(2, '0') : '-' %></td>
+                                        <td class="truncate max-w-16">
                                             <a href="/driver/<%= pilote.driverId %>" class="hover:underline"> <%= pilote.lastName %> </a>
                                         </td>
                                         <td class="pl-3 border-l-2 border-gray-600 py-1"></td>
@@ -167,8 +189,8 @@
                                         <td class="pr-1 py-1">
                                             <span class="border-2 border-<%= constructor.constructorId %> h-auto w-1 box-border bg-<%= constructor.constructorId %> rounded-3xl"> </span>
                                         </td>
-                                        <td class="font-bold"><%= String(constructor.position).padStart(2, '0' ) %></td>
-                                        <td class="truncate max-w-[60px]">
+                                        <td class="font-bold"><%= constructor.position ? String(constructor.position).padStart(2, '0') : '-' %></td>
+                                        <td class="truncate max-w-16">
                                             <a href="/constructor/<%= constructor.constructorId %>" class="hover:underline"> <%= constructor.name %> </a>
                                         </td>
                                         <td class="pl-3 border-l-2 border-gray-600 py-1"></td>
@@ -179,6 +201,9 @@
                                 </table>
                             </div>
                         </div>
+                        <% } else { %>
+                        <p class="text-center text-sm text-t-s-<%= theme %> py-8"><%= __('standings.no_standings_yet') %></p>
+                        <% } %>
                     </div>
 
                     <!-- News -->
