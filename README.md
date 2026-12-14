@@ -74,6 +74,10 @@ To generate documentation use :
 npm run doc
 ```
 
+#### Widget API :
+
+JSON endpoints for external widgets (such as Scriptable) are available under `/api/widgets`. See [WIDGET_API.md](WIDGET_API.md) for the full endpoint reference.
+
 #### Code format :
 
 To format code before committing, please use :

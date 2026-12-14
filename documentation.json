@@ -9,7 +9,8 @@
             "./utils/home",
             "./utils/live",
             "./utils/retro",
-            "./utils/standings"
+            "./utils/standings",
+            "./utils/widgets"
         ],
         "includePattern": ".js$",
         "excludePattern": "(node_modules/|docs)"

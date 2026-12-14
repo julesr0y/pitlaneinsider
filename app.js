@@ -159,6 +159,9 @@ app.use('/', predictionsRoutes);
 const aboutRoutes = require('./routes/about'); // call aboutRoutes function from routes/about.js
 app.use('/', aboutRoutes);
 
+const widgetApiRoutes = require('./routes/widgetApi'); // widget json api endpoints for scriptable
+app.use('/', widgetApiRoutes);
+
 // Middleware for handling non-existent routes
 app.use((req, res, next) => {
     res.status(404).render('security/notFound');

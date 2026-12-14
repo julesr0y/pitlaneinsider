@@ -60,5 +60,23 @@
       "Abu Dhabi": "abu-dhabi"
     },
     "engineRepositoryUrl": "https://github.com/maximebasset1/extinction-des-feux"
+  },
+  "widgetsApi": {
+    "version": "1.0.0",
+    "cacheControlMaxAgeSeconds": 300,
+    "rateLimitWindowMs": 900000,
+    "rateLimitMaxRequests": 120,
+    "defaultStandingsLimit": 5,
+    "maxStandingsLimit": 30,
+    "defaultNewsLimit": 4,
+    "maxNewsLimit": 20,
+    "sessionLiveDurationMs": 7200000,
+    "raceLiveDurationMs": 10800000,
+    "fallbackColor": "#058785",
+    "validStandingTypes": [
+      "all",
+      "drivers",
+      "constructors"
+    ]
   }
 }
