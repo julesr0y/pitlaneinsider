@@ -119,6 +119,18 @@ Errors return HTTP `500` (or `429` when rate-limited) with a JSON body:
 
 ---
 
+## Ready-to-Use Scriptable Widgets
+
+Scripts are hosted under `public/widgets/` (served statically at `/widgets/<filename>`):
+
+- **[nextRaceWidget.js](public/widgets/nextRaceWidget.js)** (`/widgets/nextRaceWidget.js`) — Next Grand Prix countdown, weekend schedule, live session badge, and Top 3 drivers standings (supports `small`, `medium`, `large`, and Lock Screen `accessoryInline`, `accessoryRectangular`, `accessoryCircular`, with local offline cache).
+  - Optional `widgetParameter` formats:
+    - `VER` (highlight a driver in the Large standings section)
+    - `https://your-host` (use a custom PitLane Insider instance)
+    - `https://your-host|VER` (both custom host and highlighted driver)
+
+---
+
 ## Quick Scriptable Example
 
 ```javascript

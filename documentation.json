@@ -2,6 +2,7 @@
     "source": {
         "include": [
             "./public/js",
+            "./public/widgets",
             "./utils",
             "./utils/calendar",
             "./utils/constructors",

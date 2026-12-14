@@ -104,6 +104,754 @@
     
 
     
+    <h4 class="name" id="addCompactStandings"><span class="type-signature"></span>addCompactStandings<span class="signature">(widget, drivers)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the Top 3 drivers standings section for the Large widget.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>drivers</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Array.&lt;Object></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Formatted driver standings from overview payload.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line427">line 427</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="addHeaderRow"><span class="type-signature"></span>addHeaderRow<span class="signature">(container, nextRace, isOffline)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Adds the top brand header and round or live status badge to a stack.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>container</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">WidgetStack</span>
+|
+
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Target Scriptable container.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>nextRace</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Next race payload from the API.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>isOffline</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">boolean</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Whether displayed data comes from local cache.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line187">line 187</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="addWeekendSchedule"><span class="type-signature"></span>addWeekendSchedule<span class="signature">(container, nextRace)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the weekend schedule list inside a target stack.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>container</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">WidgetStack</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Right-hand column stack.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>nextRace</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Next race payload.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line379">line 379</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="buildApiUrl"><span class="type-signature"></span>buildApiUrl<span class="signature">(baseUrl, highlight)</span><span class="type-signature"> &rarr; {string}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Builds the full API URL for the overview widget endpoint.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>baseUrl</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Base origin URL of PitLane Insider.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>highlight</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Optional driver code or identifier to highlight.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line86">line 86</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Full request URL.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">string</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
     <h4 class="name" id="buildAssetUrl"><span class="type-signature"></span>buildAssetUrl<span class="signature">(baseUrl, assetPath)</span><span class="type-signature"> &rarr; {string|null}</span></h4>
     
 
@@ -231,7 +979,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line30">line 30</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line30">line 30</a>
     </li></ul></dd>
     
 
@@ -419,7 +1167,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line75">line 75</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line75">line 75</a>
     </li></ul></dd>
     
 
@@ -460,6 +1208,275 @@
     <dd>
         
 <span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="createBackgroundGradient"><span class="type-signature"></span>createBackgroundGradient<span class="signature">()</span><span class="type-signature"> &rarr; {LinearGradient}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Creates the dark vertical gradient matching PitLane Insider theme colors.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line170">line 170</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Configured background gradient.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">LinearGradient</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="fetchWidgetData"><span class="type-signature">(async) </span>fetchWidgetData<span class="signature">(apiUrl)</span><span class="type-signature"> &rarr; {Promise.&lt;{data: (Object|null), isOffline: boolean}>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Fetches widget data from PitLane Insider with automatic offline cache fallback.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>apiUrl</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Full API endpoint URL.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line131">line 131</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Payload and offline status flag.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Promise.&lt;{data: (Object|null), isOffline: boolean}></span>
 
 
     </dd>
@@ -650,7 +1667,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line199">line 199</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line199">line 199</a>
     </li></ul></dd>
     
 
@@ -858,7 +1875,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line163">line 163</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line163">line 163</a>
     </li></ul></dd>
     
 
@@ -1066,7 +2083,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line226">line 226</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line226">line 226</a>
     </li></ul></dd>
     
 
@@ -1110,6 +2127,191 @@
 |
 
 <span class="param-type">null</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="formatLocalSessionTime"><span class="type-signature"></span>formatLocalSessionTime<span class="signature">(isoString, hasTime)</span><span class="type-signature"> &rarr; {string}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Formats an ISO timestamp into a short local weekday and time string.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>isoString</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">ISO 8601 UTC timestamp.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>hasTime</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">boolean</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Whether the session has a confirmed start time.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line156">line 156</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Localized schedule string.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">string</span>
 
 
     </dd>
@@ -1254,7 +2456,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line127">line 127</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line127">line 127</a>
     </li></ul></dd>
     
 
@@ -1367,7 +2569,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="constructors_getActualConstructors.js.html">constructors/getActualConstructors.js</a>, <a href="constructors_getActualConstructors.js.html#line13">line 13</a>
+        <a href="utils_constructors_getActualConstructors.js.html">utils/constructors/getActualConstructors.js</a>, <a href="utils_constructors_getActualConstructors.js.html#line13">line 13</a>
     </li></ul></dd>
     
 
@@ -1473,7 +2675,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="drivers_getActualDrivers.js.html">drivers/getActualDrivers.js</a>, <a href="drivers_getActualDrivers.js.html#line13">line 13</a>
+        <a href="utils_drivers_getActualDrivers.js.html">utils/drivers/getActualDrivers.js</a>, <a href="utils_drivers_getActualDrivers.js.html#line13">line 13</a>
     </li></ul></dd>
     
 
@@ -1579,7 +2781,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="calendar_getActualSeasonCalendar.js.html">calendar/getActualSeasonCalendar.js</a>, <a href="calendar_getActualSeasonCalendar.js.html#line9">line 9</a>
+        <a href="utils_calendar_getActualSeasonCalendar.js.html">utils/calendar/getActualSeasonCalendar.js</a>, <a href="utils_calendar_getActualSeasonCalendar.js.html#line9">line 9</a>
     </li></ul></dd>
     
 
@@ -1734,7 +2936,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="constructors_getConstructorData.js.html">constructors/getConstructorData.js</a>, <a href="constructors_getConstructorData.js.html#line17">line 17</a>
+        <a href="utils_constructors_getConstructorData.js.html">utils/constructors/getConstructorData.js</a>, <a href="utils_constructors_getConstructorData.js.html#line17">line 17</a>
     </li></ul></dd>
     
 
@@ -1889,7 +3091,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="drivers_getDriverData.js.html">drivers/getDriverData.js</a>, <a href="drivers_getDriverData.js.html#line17">line 17</a>
+        <a href="utils_drivers_getDriverData.js.html">utils/drivers/getDriverData.js</a>, <a href="utils_drivers_getDriverData.js.html#line17">line 17</a>
     </li></ul></dd>
     
 
@@ -1995,7 +3197,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="standings_getDriversActualStanding.js.html">standings/getDriversActualStanding.js</a>, <a href="standings_getDriversActualStanding.js.html#line9">line 9</a>
+        <a href="utils_standings_getDriversActualStanding.js.html">utils/standings/getDriversActualStanding.js</a>, <a href="utils_standings_getDriversActualStanding.js.html#line9">line 9</a>
     </li></ul></dd>
     
 
@@ -2173,7 +3375,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="retro_getGPDetail.js.html">retro/getGPDetail.js</a>, <a href="retro_getGPDetail.js.html#line28">line 28</a>
+        <a href="utils_retro_getGPDetail.js.html">utils/retro/getGPDetail.js</a>, <a href="utils_retro_getGPDetail.js.html#line28">line 28</a>
     </li></ul></dd>
     
 
@@ -2279,7 +3481,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="home_getHomeData.js.html">home/getHomeData.js</a>, <a href="home_getHomeData.js.html#line9">line 9</a>
+        <a href="utils_home_getHomeData.js.html">utils/home/getHomeData.js</a>, <a href="utils_home_getHomeData.js.html#line9">line 9</a>
     </li></ul></dd>
     
 
@@ -2480,7 +3682,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line355">line 355</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line355">line 355</a>
     </li></ul></dd>
     
 
@@ -2639,7 +3841,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line251">line 251</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line251">line 251</a>
     </li></ul></dd>
     
 
@@ -2950,7 +4152,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line389">line 389</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line389">line 389</a>
     </li></ul></dd>
     
 
@@ -3109,7 +4311,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line311">line 311</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line311">line 311</a>
     </li></ul></dd>
     
 
@@ -3219,7 +4421,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="retro_getRetroChassis.js.html">retro/getRetroChassis.js</a>, <a href="retro_getRetroChassis.js.html#line8">line 8</a>
+        <a href="utils_retro_getRetroChassis.js.html">utils/retro/getRetroChassis.js</a>, <a href="utils_retro_getRetroChassis.js.html#line8">line 8</a>
     </li></ul></dd>
     
 
@@ -3374,7 +4576,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="retro_getRetroCircuitData.js.html">retro/getRetroCircuitData.js</a>, <a href="retro_getRetroCircuitData.js.html#line10">line 10</a>
+        <a href="utils_retro_getRetroCircuitData.js.html">utils/retro/getRetroCircuitData.js</a>, <a href="utils_retro_getRetroCircuitData.js.html#line10">line 10</a>
     </li></ul></dd>
     
 
@@ -3480,7 +4682,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="retro_getRetroCircuits.js.html">retro/getRetroCircuits.js</a>, <a href="retro_getRetroCircuits.js.html#line9">line 9</a>
+        <a href="utils_retro_getRetroCircuits.js.html">utils/retro/getRetroCircuits.js</a>, <a href="utils_retro_getRetroCircuits.js.html#line9">line 9</a>
     </li></ul></dd>
     
 
@@ -3820,7 +5022,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line274">line 274</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line274">line 274</a>
     </li></ul></dd>
     
 
@@ -3930,7 +5132,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="standings_getConstructorsActualStandings.js.html">standings/getConstructorsActualStandings.js</a>, <a href="standings_getConstructorsActualStandings.js.html#line9">line 9</a>
+        <a href="utils_standings_getConstructorsActualStandings.js.html">utils/standings/getConstructorsActualStandings.js</a>, <a href="utils_standings_getConstructorsActualStandings.js.html#line9">line 9</a>
     </li></ul></dd>
     
 
@@ -4036,7 +5238,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="retro_getWallOfWinners.js.html">retro/getWallOfWinners.js</a>, <a href="retro_getWallOfWinners.js.html#line12">line 12</a>
+        <a href="utils_retro_getWallOfWinners.js.html">utils/retro/getWallOfWinners.js</a>, <a href="utils_retro_getWallOfWinners.js.html#line12">line 12</a>
     </li></ul></dd>
     
 
@@ -4077,6 +5279,112 @@
     <dd>
         
 <span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="main"><span class="type-signature">(async) </span>main<span class="signature">()</span><span class="type-signature"> &rarr; {Promise.&lt;void>}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Main Scriptable entry point building and presenting the Next Race widget.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line590">line 590</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Promise.&lt;void></span>
 
 
     </dd>
@@ -4247,7 +5555,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line47">line 47</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line47">line 47</a>
     </li></ul></dd>
     
 
@@ -4288,6 +5596,1407 @@
     <dd>
         
 <span class="param-type">number</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="parseWidgetParameter"><span class="type-signature"></span>parseWidgetParameter<span class="signature">(rawParameter)</span><span class="type-signature"> &rarr; {Object}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Parses optional Scriptable widget parameters for custom base URL or highlighted driver.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>rawParameter</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Value from args.widgetParameter.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line62">line 62</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Parsed widget options.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="readCachedPayload"><span class="type-signature"></span>readCachedPayload<span class="signature">()</span><span class="type-signature"> &rarr; {Object|null}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Reads cached widget JSON from local Scriptable storage when available.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line98">line 98</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    Cached API payload or null when absent or unreadable.
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="renderAccessoryCircular"><span class="type-signature"></span>renderAccessoryCircular<span class="signature">(widget, nextRace)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the Lock Screen circular widget variant.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>nextRace</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Next race payload.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line280">line 280</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="renderAccessoryInline"><span class="type-signature"></span>renderAccessoryInline<span class="signature">(widget, nextRace)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the Lock Screen inline widget variant.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>nextRace</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Next race payload.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line220">line 220</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="renderAccessoryRectangular"><span class="type-signature"></span>renderAccessoryRectangular<span class="signature">(widget, nextRace)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the Lock Screen rectangular widget variant.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>nextRace</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Next race payload.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line247">line 247</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="renderErrorWidget"><span class="type-signature"></span>renderErrorWidget<span class="signature">(widget)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders a graceful fallback widget when both network and cache are unavailable.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line570">line 570</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="renderMediumOrLargeWidget"><span class="type-signature"></span>renderMediumOrLargeWidget<span class="signature">(widget, data, isOffline, isLarge)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the Medium and Large Home Screen widget variants.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>data</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Full overview API payload.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>isOffline</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">boolean</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Offline cache indicator.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>isLarge</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">boolean</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Whether to include the standings footer.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line490">line 490</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="renderSmallWidget"><span class="type-signature"></span>renderSmallWidget<span class="signature">(widget, nextRace, isOffline)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Renders the Small Home Screen widget showing next GP and native countdown.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>widget</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">ListWidget</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Root Scriptable widget.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>nextRace</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">null</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Next race payload.</td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>isOffline</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">boolean</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Offline cache indicator.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line314">line 314</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
 
 
     </dd>
@@ -4406,7 +7115,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line15">line 15</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line15">line 15</a>
     </li></ul></dd>
     
 
@@ -4594,7 +7303,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="widgets_getWidgetData.js.html">widgets/getWidgetData.js</a>, <a href="widgets_getWidgetData.js.html#line61">line 61</a>
+        <a href="utils_widgets_getWidgetData.js.html">utils/widgets/getWidgetData.js</a>, <a href="utils_widgets_getWidgetData.js.html#line61">line 61</a>
     </li></ul></dd>
     
 
@@ -4650,6 +7359,161 @@
 
 
         
+            
+
+    
+
+    
+    <h4 class="name" id="writeCachedPayload"><span class="type-signature"></span>writeCachedPayload<span class="signature">(payload)</span><span class="type-signature"> &rarr; {void}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Writes the latest API payload to local Scriptable cache.
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>payload</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last">Validated API response object.</td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="public_widgets_nextRaceWidget.js.html">public/widgets/nextRaceWidget.js</a>, <a href="public_widgets_nextRaceWidget.js.html#line115">line 115</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">void</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
     
 
     
@@ -4665,13 +7529,13 @@
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#buildAssetUrl">buildAssetUrl</a></li><li><a href="global.html#buildRaceSessions">buildRaceSessions</a></li><li><a href="global.html#formatConstructorStandings">formatConstructorStandings</a></li><li><a href="global.html#formatDriverStandings">formatDriverStandings</a></li><li><a href="global.html#formatLastPodium">formatLastPodium</a></li><li><a href="global.html#formatNextRacePayload">formatNextRacePayload</a></li><li><a href="global.html#getActualConstructors">getActualConstructors</a></li><li><a href="global.html#getActualDrivers">getActualDrivers</a></li><li><a href="global.html#getActualSeasonCalendar">getActualSeasonCalendar</a></li><li><a href="global.html#getConstructorData">getConstructorData</a></li><li><a href="global.html#getDriverData">getDriverData</a></li><li><a href="global.html#getDriversActualStandings">getDriversActualStandings</a></li><li><a href="global.html#getGPDetail">getGPDetail</a></li><li><a href="global.html#getHomeData">getHomeData</a></li><li><a href="global.html#getNewsWidgetData">getNewsWidgetData</a></li><li><a href="global.html#getNextRaceWidgetData">getNextRaceWidgetData</a></li><li><a href="global.html#getOverviewWidgetData">getOverviewWidgetData</a></li><li><a href="global.html#getPredictionsWidgetData">getPredictionsWidgetData</a></li><li><a href="global.html#getRetroChassis">getRetroChassis</a></li><li><a href="global.html#getRetroCircuitData">getRetroCircuitData</a></li><li><a href="global.html#getRetroCircuits">getRetroCircuits</a></li><li><a href="global.html#getStandingsWidgetData">getStandingsWidgetData</a></li><li><a href="global.html#getTeamsActualStandings">getTeamsActualStandings</a></li><li><a href="global.html#getWallOfWinners">getWallOfWinners</a></li><li><a href="global.html#parsePositiveLimit">parsePositiveLimit</a></li><li><a href="global.html#resolveConstructorColor">resolveConstructorColor</a></li><li><a href="global.html#toIsoTimestamp">toIsoTimestamp</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#addCompactStandings">addCompactStandings</a></li><li><a href="global.html#addHeaderRow">addHeaderRow</a></li><li><a href="global.html#addWeekendSchedule">addWeekendSchedule</a></li><li><a href="global.html#buildApiUrl">buildApiUrl</a></li><li><a href="global.html#buildAssetUrl">buildAssetUrl</a></li><li><a href="global.html#buildRaceSessions">buildRaceSessions</a></li><li><a href="global.html#createBackgroundGradient">createBackgroundGradient</a></li><li><a href="global.html#fetchWidgetData">fetchWidgetData</a></li><li><a href="global.html#formatConstructorStandings">formatConstructorStandings</a></li><li><a href="global.html#formatDriverStandings">formatDriverStandings</a></li><li><a href="global.html#formatLastPodium">formatLastPodium</a></li><li><a href="global.html#formatLocalSessionTime">formatLocalSessionTime</a></li><li><a href="global.html#formatNextRacePayload">formatNextRacePayload</a></li><li><a href="global.html#getActualConstructors">getActualConstructors</a></li><li><a href="global.html#getActualDrivers">getActualDrivers</a></li><li><a href="global.html#getActualSeasonCalendar">getActualSeasonCalendar</a></li><li><a href="global.html#getConstructorData">getConstructorData</a></li><li><a href="global.html#getDriverData">getDriverData</a></li><li><a href="global.html#getDriversActualStandings">getDriversActualStandings</a></li><li><a href="global.html#getGPDetail">getGPDetail</a></li><li><a href="global.html#getHomeData">getHomeData</a></li><li><a href="global.html#getNewsWidgetData">getNewsWidgetData</a></li><li><a href="global.html#getNextRaceWidgetData">getNextRaceWidgetData</a></li><li><a href="global.html#getOverviewWidgetData">getOverviewWidgetData</a></li><li><a href="global.html#getPredictionsWidgetData">getPredictionsWidgetData</a></li><li><a href="global.html#getRetroChassis">getRetroChassis</a></li><li><a href="global.html#getRetroCircuitData">getRetroCircuitData</a></li><li><a href="global.html#getRetroCircuits">getRetroCircuits</a></li><li><a href="global.html#getStandingsWidgetData">getStandingsWidgetData</a></li><li><a href="global.html#getTeamsActualStandings">getTeamsActualStandings</a></li><li><a href="global.html#getWallOfWinners">getWallOfWinners</a></li><li><a href="global.html#main">main</a></li><li><a href="global.html#parsePositiveLimit">parsePositiveLimit</a></li><li><a href="global.html#parseWidgetParameter">parseWidgetParameter</a></li><li><a href="global.html#readCachedPayload">readCachedPayload</a></li><li><a href="global.html#renderAccessoryCircular">renderAccessoryCircular</a></li><li><a href="global.html#renderAccessoryInline">renderAccessoryInline</a></li><li><a href="global.html#renderAccessoryRectangular">renderAccessoryRectangular</a></li><li><a href="global.html#renderErrorWidget">renderErrorWidget</a></li><li><a href="global.html#renderMediumOrLargeWidget">renderMediumOrLargeWidget</a></li><li><a href="global.html#renderSmallWidget">renderSmallWidget</a></li><li><a href="global.html#resolveConstructorColor">resolveConstructorColor</a></li><li><a href="global.html#toIsoTimestamp">toIsoTimestamp</a></li><li><a href="global.html#writeCachedPayload">writeCachedPayload</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Mon Dec 14 2026 21:08:03 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Mon Dec 14 2026 21:11:54 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>
