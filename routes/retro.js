@@ -141,7 +141,10 @@ router.get("/retroconstructors", cors(), async (req, res) => {
 router.get("/retrocircuits", cors(), async (req, res) => {
     try {
         var retro_circuits = await getRetroTracks();
-        res.render("retro/retroCircuits", { retro_circuits: retro_circuits });
+        res.render("retro/retroCircuits", {
+            retro_circuits: retro_circuits,
+            layoutFadeDurationMs: config.retroCircuits.layoutFadeDurationMs
+        });
     } catch (error) {
         res.render('security/error', { textError: '/retrocircuits route, error during execution', error: error });
     }
@@ -181,7 +184,10 @@ router.get("/api/retrochassis", cors(), async (req, res) => {
 router.get("/circuit/:circuitId", cors(), async (req, res) => {
     try {
         var circuitData = await getRetroCircuitData(req.params.circuitId);
-        res.render("circuits/circuit", { trackData: circuitData });
+        res.render("circuits/circuit", {
+            trackData: circuitData,
+            layoutFadeDurationMs: config.retroCircuits.layoutFadeDurationMs
+        });
     } catch (error) {
         res.render('security/error', { textError: '/circuits route, error during execution', error: error });
     }

@@ -78,5 +78,8 @@
       "drivers",
       "constructors"
     ]
+  },
+  "retroCircuits": {
+    "layoutFadeDurationMs": 2000
   }
 }

@@ -16,8 +16,10 @@
                     </div>
 
                     <!-- Circuit Map -->
-                    <div class="flex justify-center">
-                        <img src="/img/circuits/<%= trackData.id %>.svg" alt="<%= trackData.id %>" class="w-full h-auto" />
+                    <div class="grid place-items-center" data-circuit-layouts data-fade-duration="<%= layoutFadeDurationMs %>">
+                        <% trackData.layouts.forEach(function(layoutId, index) { %>
+                        <img src="/img/circuits/<%= layoutId %>.svg" alt="<%= trackData.id %>" class="col-start-1 row-start-1 w-full h-auto <%= trackData.layouts.length > 1 ? 'transition-opacity duration-3000 ease-in-out ' + (index === 0 ? 'opacity-100' : 'opacity-0') : '' %>" />
+                        <% }); %>
                     </div>
 
                     <!-- Race Info -->
@@ -34,5 +36,6 @@
             </div>
         </main>
         <%- include('../partials/footer.ejs') %>
+        <script src="/js/circuitLayoutCarousel.js"></script>
     </body>
 </html>
